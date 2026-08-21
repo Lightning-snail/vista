@@ -1,16 +1,16 @@
 {
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "vista",
+  "description": "Render an AI answer as a self-contained HTML preview, styled by content type.",
   "owner": {
     "name": "vista contributors"
   },
   "plugins": [
     {
       "name": "vista",
-      "description": "Render an AI answer as a self-contained HTML preview, styled by content type.",
-      "source": "./plugin.json",
-      "author": {
-        "name": "vista contributors"
-      }
+      "description": "Render an AI answer as a self-contained HTML preview (dashboard / slides / article / steps).",
+      "source": "./",
+      "category": "productivity"
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "$comment": "Copy this file to runners.json and fill in before `python3 scripts/run_evals.py run`. Never commit runners.json.",
+  "runtime": "claude-code",
+  "model": "claude-opus-5",
+  "trials": 3,
+  "apiKeyEnv": "ANTHROPIC_API_KEY",
+  "previewDir": ".previews"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "vista",
+  "owner": {
+    "name": "vista contributors"
+  },
+  "plugins": [
+    {
+      "name": "vista",
+      "description": "Render an AI answer as a self-contained HTML preview, styled by content type.",
+      "source": "./plugin.json",
+      "author": {
+        "name": "vista contributors"
+      }
+    }
+  ]
+}

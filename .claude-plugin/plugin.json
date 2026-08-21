@@ -1,0 +1,15 @@
+{
+  "name": "vista",
+  "version": "0.1.0",
+  "description": "Render an answer as a friendly self-contained HTML preview, styled by content type (dashboard / slides / article / steps).",
+  "author": {
+    "name": "vista contributors"
+  },
+  "repository": "https://github.com/<your-username>/vista",
+  "license": "MIT",
+  "keywords": ["preview", "html", "visualization", "dashboard", "slides"],
+  "hooks": {
+    "SessionStart": true,
+    "Stop": true
+  }
+}

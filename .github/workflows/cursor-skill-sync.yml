@@ -1,0 +1,31 @@
+name: cursor-skill-sync
+
+on:
+  push:
+    paths: ["skills/vista/SKILL.md"]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - name: Mirror canonical skill to Cursor
+        run: cp skills/vista/SKILL.md .cursor/skills/vista/SKILL.md
+      - name: Fail if a PR changes SKILL.md without the mirror
+        if: ${{ !startsWith(github.ref, 'refs/heads/') }}
+        run: |
+          git diff --exit-code -- .cursor/skills/vista/SKILL.md \
+            || (echo "::error::SKILL.md changed without syncing .cursor/skills/vista/SKILL.md" && exit 1)
+      - name: Commit sync (branch runs)
+        if: startsWith(github.ref, 'refs/heads/')
+        run: |
+          git config user.name "vista-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add .cursor/skills/vista/SKILL.md
+          git diff --cached --quiet || git commit -m "chore: sync cursor skill mirror"
+          git push

@@ -1,0 +1,151 @@
+/* ============================================================
+   vista design system — tokens + class-less base + shared blocks
+   Single source of truth. Templates inline this into their <style>,
+   then override accent hue per category if needed.
+   Color everywhere follows reference/chart-rules.md.
+   ============================================================ */
+
+/* ---- tokens (light default, dark selected separately, never inverted) ---- */
+:root {
+  color-scheme: light;
+  --page:        #f9f9f7;
+  --surface-1:   #ffffff;
+  --surface-2:   #fcfcfb;
+  --ink-1:       #0b0b0b;
+  --ink-2:       #52514e;
+  --ink-3:       #898781;
+  --hairline:    #e1e0d9;
+  --accent:      #2a78d6;   /* series slot 1; category may restamp */
+  --accent-ink:  #ffffff;
+  --good:        #0c9e0c;
+  --warning:     #b47d00;
+  --serious:     #c75f1b;
+  --critical:    #c93b3b;
+  --ok:          #2a78d6;
+  --radius:     10px;
+  --space:      clamp(14px, 2.4vw, 22px);
+  --shadow:     0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.06);
+  font-size: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page:        #0d0d0d;
+  --surface-1:   #161615;
+  --surface-2:   #1a1a19;
+  --ink-1:       #ffffff;
+  --ink-2:       #c3c2b7;
+  --ink-3:       #898781;
+  --hairline:    #2c2c2a;
+  --accent:      #3987e5;
+  --accent-ink:  #0b0b0b;
+  --good:        #2ec92e;
+  --warning:     #e2a300;
+  --serious:     #ec835a;
+  --critical:    #e66767;
+  --ok:          #3987e5;
+  --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page:        #0d0d0d;
+    --surface-1:   #161615;
+    --surface-2:   #1a1a19;
+    --ink-1:       #ffffff;
+    --ink-2:       #c3c2b7;
+    --ink-3:       #898781;
+    --hairline:    #2c2c2a;
+    --accent:      #3987e5;
+    --good:        #2ec92e;
+    --warning:     #e2a300;
+    --serious:     #ec835a;
+    --critical:    #e66767;
+    --ok:          #3987e5;
+  }
+}
+
+/* ---- class-less base: semantic HTML is already presentable ---- */
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: clamp(20px, 5vw, 56px) var(--space) 96px;
+  background: var(--page);
+  color: var(--ink-1);
+}
+main { max-width: 760px; }
+main.wide { max-width: 1120px; }
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 1.1em 0 .45em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin-top: 1.6em; }
+h3 { font-size: 1.1rem; margin-top: 1.4em; }
+p  { margin: .6em 0; color: var(--ink-2); }
+ul, ol { color: var(--ink-2); padding-left: 1.3em; }
+li { margin: .3em 0; }
+strong { color: var(--ink-1); font-weight: 650; }
+a { color: var(--accent); }
+code, kbd {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .86em;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: .08em .4em;
+}
+pre { background: var(--surface-2); border: 1px solid var(--hairline); border-radius: var(--radius); overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+blockquote { margin: .8em 0; padding-left: 1em; border-left: 3px solid var(--accent); color: var(--ink-2); }
+hr { border: 0; border-top: 1px solid var(--hairline); margin: 2em 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .95em; }
+th, td { text-align: left; padding: .55em .7em; border-bottom: 1px solid var(--hairline); }
+th { color: var(--ink-2); font-weight: 600; font-size: .85em; text-transform: uppercase; letter-spacing: .03em; }
+td { color: var(--ink-2); }
+tbody tr:hover { background: var(--surface-2); }
+th, td.num { font-variant-numeric: tabular-nums; }
+
+/* ---- shared building blocks (reused by templates) ---- */
+
+/* KPI / stat tile row */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 1.4em 0; }
+.kpi { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.kpi .label { color: var(--ink-3); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+.kpi .value { font-weight: 700; letter-spacing: -.02em; }
+.kpi .delta { font-size: .85rem; }
+.kpi .delta.up   { color: var(--good); }
+.kpi .delta.down { color: var(--critical); }
+
+/* equal-width content grid (cards, chart grid) */
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1.2em 0; }
+.card { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.card h3 { margin-top: 0; }
+
+/* legend: colored dot + label (required for ≥2 series) */
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: .8em 0 .4em; color: var(--ink-2); font-size: .9rem; }
+.legend .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+
+/* code block with header bar */
+.code-block { border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; margin: 1.1em 0; }
+.code-block .bar { display: flex; justify-content: space-between; background: var(--surface-2); border-bottom: 1px solid var(--hairline); padding: .45em .8em; font-size: .8rem; color: var(--ink-3); font-family: ui-monospace, monospace; }
+.code-block pre { margin: 0; border: 0; border-radius: 0; }
+
+/* callout / tip box */
+.callout { border: 1px solid var(--hairline); border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: var(--radius); padding: 12px 14px; margin: 1.2em 0; color: var(--ink-2); }
+
+/* inline SVG chart shell */
+.chart { margin: 1.4em 0; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .title { font-size: .9rem; color: var(--ink-2); margin-bottom: .4em; }
+
+/* theme toggle (for a page that offers manual theme control) */
+.theme-toggle {
+  position: fixed; top: 14px; right: 14px; z-index: 20;
+  border: 1px solid var(--hairline); background: var(--surface-1); color: var(--ink-1);
+  border-radius: 999px; padding: .35em .8em; font-size: .85rem; cursor: pointer;
+}

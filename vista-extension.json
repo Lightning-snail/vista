@@ -1,0 +1,6 @@
+{
+  "name": "vista",
+  "description": "Render an AI answer as a self-contained HTML preview, styled by content type (dashboard / slides / article / steps).",
+  "author": "vista contributors",
+  "license": "MIT"
+}

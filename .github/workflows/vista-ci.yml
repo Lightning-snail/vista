@@ -1,0 +1,25 @@
+name: vista-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run unit tests (structure, mirror, hooks, evals)
+        run: python3 -m unittest discover -s tests -v
+      - name: Check templates are self-contained
+        run: python3 scripts/check_html.py skills/vista/reference/templates/*.html
+      - name: Validate eval corpus
+        run: python3 scripts/run_evals.py validate
+      - name: Check hook/mjs syntax
+        run: node --check hooks/always-on.mjs && node --check hooks/open-preview.mjs && node --check .opencode/plugins/vista.mjs

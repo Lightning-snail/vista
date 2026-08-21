@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Character Works</title>
+<!--
+  ============================================================
+  vista · article template
+  For tutorials / long-form / code-heavy answers. Keep a single
+  reading column, the H2/H3 hierarchy, code blocks with a header
+  bar, and callout boxes. Self-contained, offline-openable.
+  ============================================================
+-->
+<style>
+:root{color-scheme:light;
+  --page:#f9f9f7; --surface-1:#ffffff; --surface-2:#fcfcfb;
+  --ink-1:#0b0b0b; --ink-2:#52514e; --ink-3:#898781; --hairline:#e1e0d9;
+  --accent:#2a78d6; --radius:10px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.7; font-size:17px;
+  -webkit-text-size-adjust:100%}
+[data-theme="dark"]{color-scheme:dark;
+  --page:#0d0d0d; --surface-1:#161615; --surface-2:#1a1a19;
+  --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781; --hairline:#2c2c2a;
+  --accent:#3987e5}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;
+    --page:#0d0d0d; --surface-1:#161615; --surface-2:#1a1a19;
+    --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781; --hairline:#2c2c2a;
+    --accent:#3987e5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink-1);padding:clamp(28px,6vw,80px) 0 120px}
+article{max-width:720px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.02em;line-height:1.15;margin:.2em 0 .3em}
+.meta{color:var(--ink-3);font-size:.9rem;margin:0 0 2em;border-bottom:1px solid var(--hairline);padding-bottom:1.2em}
+h2{font-size:1.5rem;line-height:1.25;margin:2em 0 .5em;padding-top:.4em}
+h3{font-size:1.12rem;margin:1.5em 0 .4em}
+p{margin:.7em 0;color:var(--ink-2)}
+a{color:var(--accent);text-decoration:none}
+strong{color:var(--ink-1)}
+ul,ol{color:var(--ink-2);padding-left:1.3em}
+li{margin:.45em 0}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;margin:1em 0;font-size:.92em}
+th,td{text-align:left;padding:.55em .7em;border-bottom:1px solid var(--hairline)}
+th{color:var(--ink-2);font-weight:600;font-size:.85em;text-transform:uppercase}
+th,td.num{font-variant-numeric:tabular-nums}
+.code-block{border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden;margin:1.2em 0}
+.code-block .bar{display:flex;justify-content:space-between;background:var(--surface-2);border-bottom:1px solid var(--hairline);padding:.4em .8em;font-size:.8rem;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86rem;line-height:1.6}
+.code-block code{background:none}
+.callout{border:1px solid var(--hairline);border-left:3px solid var(--accent);background:var(--surface-2);border-radius:var(--radius);padding:12px 14px;margin:1.2em 0;color:var(--ink-2)}
+.callout b{color:var(--ink-1)}
+.kbd{font-family:ui-monospace,monospace;background:var(--surface-2);border:1px solid var(--hairline);border-radius:6px;padding:.08em .45em;font-size:.85em}
+footer{margin-top:3em;color:var(--ink-3);font-size:.85rem;border-top:1px solid var(--hairline);padding-top:1em}
+</style>
+</head>
+<body>
+<article>
+  <header>
+    <h1>How a Character Works in a Terminal UI</h1>
+    <p class="meta">Tutorial · ~6 min read · by vista (rendered from the assistant's answer)</p>
+  </header>
+
+  <!-- Replace the sample sections below. Preserve the H2/H3 hierarchy. -->
+
+  <p>Terminal applications draw characters one cell at a time onto a grid. Understanding where text lands — and where it doesn't — is the difference between a tool that feels sharp and one that leaks.</p>
+
+  <h2>Cells, columns, and the cursor</h2>
+  <p>Most modern terminals render a rectangular grid of <em>cells</em>, one character each. You address a cell by row and column; the <strong>cursor</strong> marks the next cell to be written.</p>
+  <blockquote>
+    Not every "character" occupies one cell — wide CJK glyphs take two. If you're formatting CJK-heavy text, align on display width, not on string length.
+  </blockquote>
+
+  <h2>The minimum draw loop</h2>
+  <p>Here is the shortest realistic loop that renders something useful:</p>
+  <div class="code-block">
+    <div class="bar"><span>draw.rs</span><span>Rust</span></div>
+    <pre><code>let mut w = std::io::stdout();
+write!(w, "\x1b[2J")?;        // clear screen
+write!(w, "\x1b[{};{}H", 1, 1)?; // cursor to 1,1
+loop {
+    render(&amp;state);
+    std::thread::sleep(Duration::from_millis(33));
+}</code></pre>
+  </div>
+
+  <h2>Redraw discipline</h2>
+  <p>Redrawing the whole screen every frame is simplest to get right and fast enough for most tools. Reserve dirty-region or diff-based rendering for when profiling actually demands it.</p>
+  <div class="callout"><b>Rule of thumb:</b> start with full redraw at 30fps. Optimize only when a profiler points at the draw path.</div>
+
+  <h2>Keyboard input</h2>
+  <p>Read raw key events from stdin — think <span class="kbd">Ctrl</span> +... — and translate escape sequences back into actions. Three candidates to reach for, in order:</p>
+  <ol>
+    <li>Your language's terminal crate (e.g. <code>crossterm</code> in Rust)</li>
+    <li>A minimal raw-mode setup by hand</li>
+    <li>Nothing — keep it a one-shot print if you don't need interactivity</li>
+  </ol>
+
+  <footer>Rendered by vista · content from your assistant · open offline</footer>
+</article>
+</body>
+</html>

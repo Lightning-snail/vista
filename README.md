@@ -8,6 +8,12 @@
   <strong>Render any answer as a friendly, self-contained HTML preview — styled by what the content actually is.</strong>
 </p>
 
+<p align="center">
+  <strong title="English" aria-label="English">🇬🇧</strong>
+  ·
+  <a href=".github/readme/README.zh-CN.md" title="简体中文" aria-label="简体中文">🇨🇳</a>
+</p>
+
 ## Install
 
 Copy/paste into your CLI prompt:

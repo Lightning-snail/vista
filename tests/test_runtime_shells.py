@@ -52,6 +52,24 @@ class TestManifests(unittest.TestCase):
         self.assertLessEqual(len(versions), 1, f"version mismatch: {versions}")
 
 
+class TestReadme(unittest.TestCase):
+    def test_readme_and_zh_mirror_present(self):
+        en = ROOT / "README.md"
+        zh = ROOT / ".github/readme/README.zh-CN.md"
+        self.assertTrue(en.exists())
+        self.assertTrue(zh.exists())
+        self.assertGreater(len(en.read_text()), 1000)
+        self.assertGreater(len(zh.read_text()), 1000, "zh-CN README too short")
+
+    def test_language_toggle_links_resolve(self):
+        en = (ROOT / "README.md").read_text(encoding="utf-8")
+        zh = (ROOT / ".github/readme/README.zh-CN.md").read_text(encoding="utf-8")
+        # English README points to the Chinese mirror.
+        self.assertIn(".github/readme/README.zh-CN.md", en)
+        # Chinese mirror points back to the English README.
+        self.assertIn("../../README.md", zh)
+
+
 class TestHooks(unittest.TestCase):
     def test_hook_scripts_exist(self):
         for f in ("always-on.sh", "always-on.mjs", "always-on.ps1", "open-preview.mjs"):

@@ -7,7 +7,7 @@ Pick the path for the runtime you use. Content is identical everywhere; only the
 ### Plugin marketplace (recommended)
 
 ```bash
-claude plugin marketplace add <your-username>/vista
+claude plugin marketplace add Lightning-snail/vista
 claude plugin install vista@vista
 ```
 
@@ -49,7 +49,7 @@ cp -R .cursor/skills/vista .cursor/skills/vista
 Add the marketplace + plugin via `codex`:
 
 ```bash
-codex plugin marketplace add <your-username>/vista
+codex plugin marketplace add Lightning-snail/vista
 codex plugins install vista@vista
 ```
 

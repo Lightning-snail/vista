@@ -13,7 +13,7 @@
 Copy/paste into your CLI prompt:
 
 ```text
-Install the vista skill/plugin from https://github.com/<your-username>/vista, refer to the repo's AGENTS.md for instructions.
+Install the vista skill/plugin from https://github.com/Lightning-snail/vista, refer to the repo's AGENTS.md for instructions.
 ```
 
 Or check `INSTALL.md` for per-platform paths.
@@ -56,7 +56,7 @@ Fork, edit the canonical rules in `skills/vista/SKILL.md` and the templates in `
 ```bash
 claude plugin uninstall vista
 claude plugin marketplace remove vista
-claude plugin marketplace add <your-username>/vista
+claude plugin marketplace add Lightning-snail/vista
 claude plugin install vista@vista
 ```
 

@@ -5,7 +5,7 @@
   "author": {
     "name": "vista contributors"
   },
-  "repository": "https://github.com/<your-username>/vista",
+  "repository": "https://github.com/Lightning-snail/vista",
   "license": "MIT",
   "keywords": ["preview", "html", "visualization", "dashboard", "slides"],
   "hooks": {

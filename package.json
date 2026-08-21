@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Render an AI's answer as a friendly, self-contained HTML preview. Auto-picks a style (dashboard / slides / article / steps) from the content type.",
   "license": "MIT",
-  "homepage": "https://github.com/<your-username>/vista",
+  "homepage": "https://github.com/Lightning-snail/vista",
   "private": true,
   "keywords": ["pi-package"],
   "omp": {

@@ -2,6 +2,6 @@
   "name": "vista",
   "description": "Render an AI answer as a self-contained HTML preview, styled by content type (dashboard / slides / article / steps).",
   "version": "0.1.0",
-  "repository": "https://github.com/<your-username>/vista",
+  "repository": "https://github.com/Lightning-snail/vista",
   "license": "MIT"
 }

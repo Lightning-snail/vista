@@ -1,6 +1,6 @@
 # Agent guide
 
-This file is the map for agents working with [vista](https://github.com/<your-username>/vista). Read it after locating or installing the repository. It explains where the canonical behavior, platform adapters, documentation, and verification commands live. It does not replace the skill rules in `skills/vista/SKILL.md`.
+This file is the map for agents working with [vista](https://github.com/Lightning-snail/vista). Read it after locating or installing the repository. It explains where the canonical behavior, platform adapters, documentation, and verification commands live. It does not replace the skill rules in `skills/vista/SKILL.md`.
 
 ## Start here
 
